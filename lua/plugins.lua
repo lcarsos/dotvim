@@ -240,39 +240,29 @@ require("lazy").setup({
 
   -- Highlighting
   {
-    'neovim-treesitter/nvim-treesitter',
-    build = ':TSUpdate',
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
     lazy = false,
-    dependencies = {
-      'neovim-treesitter/treesitter-parser-registry',
-    },
-    opts = {
-      ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript", "python", "rust" },
-      auto_install = true,
-      highlight = {
-        enable = true,
+    build = ':TSUpdate',
+    config = function()
+      require('nvim-treesitter').install({
+        'c', 'lua', 'vim', 'vimdoc', 'query', 'javascript', 'typescript',
+        'python', 'rust', 'markdown', 'markdown_inline',
+      })
 
-        disable = function(lang, buf)
-          local max_filesize = 1024 * 1024 -- 1 MB
-          local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-          if ok and stats and stats.size > max_filesize then
-            return true
-          end
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function(ev)
+          local stat = vim.uv.fs_stat(vim.api.nvim_buf_get_name(ev.buf))
+          if stat and stat.size > 1024 * 1024 then return end
+          pcall(vim.treesitter.start, ev.buf)
         end,
-
-        additional_vim_regex_highlighting = false,
-      },
-      indent = {
-        enable = false,
-        disable = { },
-      },
-    },
+      })
+    end,
   },
-  --'nvim-treesitter/playground',
   {
       'nvim-treesitter/nvim-treesitter-context',
       dependencies = {
-          'neovim-treesitter/nvim-treesitter',
+          'nvim-treesitter/nvim-treesitter',
       },
       opts = {
           enable = true,

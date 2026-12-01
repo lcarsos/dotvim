@@ -133,6 +133,18 @@ require("lazy").setup({
       }
     end,
   },
+  {
+    "hedyhli/outline.nvim",
+    config = function()
+      -- Example mapping to toggle outline
+      vim.keymap.set("n", "<leader>o", "<cmd>Outline<CR>",
+        { desc = "Toggle Outline" })
+
+      require("outline").setup {
+        -- Your setup opts here (leave empty to use defaults)
+      }
+    end,
+  },
 
   -- Completions
   {
@@ -228,9 +240,12 @@ require("lazy").setup({
 
   -- Highlighting
   {
-    'nvim-treesitter/nvim-treesitter',
+    'neovim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    main = 'nvim-treesitter.configs',
+    lazy = false,
+    dependencies = {
+      'neovim-treesitter/treesitter-parser-registry',
+    },
     opts = {
       ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript", "python", "rust" },
       auto_install = true,
@@ -253,11 +268,11 @@ require("lazy").setup({
       },
     },
   },
-  'nvim-treesitter/playground',
+  --'nvim-treesitter/playground',
   {
       'nvim-treesitter/nvim-treesitter-context',
       dependencies = {
-          'nvim-treesitter/nvim-treesitter',
+          'neovim-treesitter/nvim-treesitter',
       },
       opts = {
           enable = true,
@@ -292,6 +307,9 @@ require("lazy").setup({
     cmd = "Copilot",
     event = "InsertEnter",
     opts = {
+      server = {
+        type = "binary",
+      },
       filetypes = {
         terraform = true,
       },
@@ -305,6 +323,7 @@ require("lazy").setup({
       }
     },
   },
+  'hat0uma/csvview.nvim',
 })
 
 -- vim: set ts=2 sw=2: vim

@@ -291,6 +291,12 @@ require("lazy").setup({
     end,
   },
 
+  {
+    "lcarsos/codediff.nvim",
+    branch = 'fix/scrollbind-top-filler',
+    cmd = "CodeDiff",
+  },
+
 
   {
     'zbirenbaum/copilot.lua',
